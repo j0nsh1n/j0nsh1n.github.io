@@ -1,0 +1,1061 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap');
+
+/* Theme tokens: light by default, .dark-mode overrides (set by pw.js).
+   The two themes are tuned separately: light is ink on cool paper with a
+   tinted check column, dark is a slate page where the check column is raised. */
+:root {
+    --bg: #fbfcfd;
+    --band: #ebf0f6;
+    --text-primary: #12161d;
+    --text-secondary: #4a5463;
+    --line: #d2d9e2;
+    --rule: #12161d;
+    --accent: #2440c2;
+    --accent-hover: #15277c;
+    --on-accent: #ffffff;
+    --field: #ffffff;
+    --success: #1e6b43;
+    --danger: #a12a35;
+    --sans: 'IBM Plex Sans', system-ui, sans-serif;
+    --display: 'IBM Plex Sans Condensed', 'IBM Plex Sans', system-ui, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+    /* The page grid: index column, reading column, margin column. The side
+       columns narrow below 1280px so the reading column keeps a readable
+       line length down to the 960px single-column switch. */
+    --c1: clamp(180px, 19vw, 240px);
+    --c3: clamp(240px, 25vw, 320px);
+    --gap: 44px;
+    --pad: 40px;
+}
+
+.dark-mode {
+    --bg: #0f141b;
+    --band: #1a222e;
+    --text-primary: #e4e9f0;
+    --text-secondary: #a6b0bd;
+    --line: #2c3644;
+    --rule: #66717f;
+    --accent: #a3b6ff;
+    --accent-hover: #cdd7ff;
+    --on-accent: #0f141b;
+    --field: #0a0e13;
+    --success: #2a8355;
+    --danger: #c2434f;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-primary);
+    background-color: var(--bg);
+}
+
+/* The one transition on the site: link and button colour on hover. */
+a,
+button {
+    transition: color 0.15s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    a,
+    button {
+        transition: none;
+    }
+}
+
+a {
+    color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    color: var(--accent-hover);
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+/* Focus ring only for keyboard navigation */
+/* Anchor jumps, such as the Contact link, land below the sticky nav. */
+html {
+    scroll-padding-top: 4.5rem;
+}
+
+/* The theme class sits on body, but scrollbars and native controls take
+   their colours from the root element. */
+html:has(body.dark-mode) {
+    color-scheme: dark;
+}
+
+:focus {
+    outline: none;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+/* Navigation */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--bg);
+    border-bottom: 1px solid transparent;
+}
+
+.navbar.scrolled {
+    border-bottom-color: var(--line);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--pad);
+    height: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo {
+    color: inherit;
+    text-decoration: none;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.2rem;
+    white-space: nowrap;
+}
+
+.logo:hover {
+    color: var(--accent);
+}
+
+.nav-menu {
+    display: flex;
+    gap: 1.75rem;
+    align-items: center;
+    font-size: 0.95rem;
+}
+
+.nav-menu a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 4px 0;
+}
+
+.nav-menu a:hover {
+    color: var(--text-primary);
+}
+
+.nav-menu a[aria-current="page"] {
+    color: var(--text-primary);
+    box-shadow: 0 2px 0 var(--rule);
+}
+
+.dark-mode-toggle {
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 0.9rem;
+    width: 34px;
+    height: 34px;
+    border-radius: 2px;
+}
+
+.dark-mode-toggle:hover {
+    color: var(--text-primary);
+    border-color: var(--text-secondary);
+}
+
+/* Mobile menu */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    margin-right: -10px;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-toggle .hamburger,
+.menu-toggle .hamburger::before,
+.menu-toggle .hamburger::after {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--text-primary);
+}
+
+.menu-toggle .hamburger {
+    position: relative;
+}
+
+.menu-toggle .hamburger::before,
+.menu-toggle .hamburger::after {
+    content: '';
+    position: absolute;
+    left: 0;
+}
+
+.menu-toggle .hamburger::before {
+    top: -6px;
+}
+
+.menu-toggle .hamburger::after {
+    top: 6px;
+}
+
+.menu-toggle.active .hamburger {
+    background: transparent;
+}
+
+.menu-toggle.active .hamburger::before {
+    transform: translateY(6px) rotate(45deg);
+}
+
+.menu-toggle.active .hamburger::after {
+    transform: translateY(-6px) rotate(-45deg);
+}
+
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-menu {
+        display: none;
+    }
+
+    .nav-menu.active {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        border-bottom: 2px solid var(--rule);
+        padding: 0.25rem var(--pad) 1rem;
+    }
+
+    .nav-menu.active li {
+        width: 100%;
+    }
+
+    .nav-menu.active a {
+        display: block;
+        padding: 0.6rem 0;
+        font-size: 1.05rem;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .nav-menu.active a[aria-current="page"] {
+        box-shadow: none;
+        font-weight: 600;
+    }
+
+    .nav-menu.active .dark-mode-toggle {
+        margin-top: 0.9rem;
+    }
+}
+
+/* Page frame */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2.75rem var(--pad) 4.5rem;
+}
+
+/* Page heads */
+.page-head {
+    margin-bottom: 2.75rem;
+}
+
+h1 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 3.25rem;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    margin-top: 0.6rem;
+    max-width: 38rem;
+}
+
+/* Home head: name and intro across the index and reading columns,
+   the photo at the top of the margin column. */
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--c3);
+    column-gap: var(--gap);
+    row-gap: 1.4rem;
+    align-items: start;
+}
+
+.hero .intro {
+    grid-column: 1;
+    font-size: 1.3rem;
+    line-height: 1.5;
+    max-width: 44rem;
+}
+
+.portrait {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+}
+
+.profile-img {
+    display: block;
+    width: 176px;
+    height: 176px;
+    object-fit: cover;
+    border-radius: 2px;
+}
+
+/* Sections: a heavy rule, then the heading */
+.block {
+    margin-top: 4rem;
+}
+
+.page-head + .block {
+    margin-top: 0;
+}
+
+.sec {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.6rem;
+    line-height: 1.2;
+    border-top: 2px solid var(--rule);
+    padding: 0.8rem 0 1.4rem;
+}
+
+/* The ledger: each row is name, claim, check. The check cells share one
+   tinted column, so the checks read as a continuous margin down the page. */
+.ledger-top {
+    border-top: 2px solid var(--rule);
+}
+
+.entry {
+    display: grid;
+    grid-template-columns: var(--c1) minmax(0, 1fr) var(--c3);
+    column-gap: var(--gap);
+    border-top: 1px solid var(--line);
+}
+
+.ledger-top > .entry:first-child {
+    border-top: none;
+}
+
+.entry-name,
+.entry-body {
+    padding: 1.75rem 0 2rem;
+}
+
+.entry-name h2,
+.entry-name h3 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.45rem;
+    line-height: 1.2;
+}
+
+.status {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-top: 0.6rem;
+}
+
+.repos {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+    margin-top: 0.7rem;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+}
+
+.repos span {
+    color: var(--text-secondary);
+}
+
+.entry-body p + p,
+.entry-check p + p {
+    margin-top: 0.85rem;
+}
+
+/* The measured figure runs under its claim at full size, across the index
+   and reading columns, while the check stays beside both. */
+.fig {
+    grid-column: 1 / 3;
+    display: block;
+    margin-bottom: 2rem;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: #ffffff;
+}
+
+.fig img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 2px;
+}
+
+.entry-check {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    background: var(--band);
+    padding: 1.75rem 1.1rem 2rem;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+}
+
+.entry-check strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* Safety notes on Projects are warnings visitors must read, so they keep
+   full text colour; the source links above them stay secondary. */
+.entry-check > p:not(.src) {
+    color: var(--text-primary);
+}
+
+.src {
+    font-size: 0.8rem;
+    overflow-wrap: anywhere;
+}
+
+.entry-check .src + .src {
+    margin-top: 0.4rem;
+}
+
+.after-ledger {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1.25rem;
+}
+
+/* Home: about. Terms sit in the index column, short asides in the margin. */
+.about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--c3);
+    column-gap: var(--gap);
+    align-items: start;
+}
+
+.facts > div {
+    display: grid;
+    grid-template-columns: var(--c1) minmax(0, 1fr);
+    column-gap: var(--gap);
+    border-top: 1px solid var(--line);
+    padding: 1rem 0;
+}
+
+.facts dt {
+    font-weight: 600;
+}
+
+.asides li {
+    border-top: 1px solid var(--line);
+    padding: 1rem 0;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+}
+
+/* Activities: role and dates, then what the role involved */
+.roles li {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--gap);
+    border-top: 1px solid var(--line);
+    padding: 1rem 0;
+}
+
+.role {
+    font-weight: 600;
+}
+
+.when {
+    font-weight: 400;
+    color: var(--text-secondary);
+}
+
+.roles .when {
+    display: block;
+}
+
+/* Awards: date in the index column, award beside it */
+.honors li {
+    display: grid;
+    grid-template-columns: var(--c1) minmax(0, 1fr);
+    column-gap: var(--gap);
+    align-items: baseline;
+    border-top: 1px solid var(--line);
+    padding: 1rem 0;
+}
+
+.honors {
+    border-top: 2px solid var(--rule);
+}
+
+.honors li:first-child {
+    border-top: none;
+}
+
+.honors h2 {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.honors .when {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+/* Transcript: figures, then tables whose columns follow the page grid */
+.scores {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--c3);
+    column-gap: var(--gap);
+    align-items: start;
+}
+
+.scores .block {
+    margin-top: 0;
+}
+
+.scores p {
+    color: var(--text-secondary);
+}
+
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 3.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.stat {
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--text-secondary);
+}
+
+.num {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 3.25rem;
+    letter-spacing: -0.015em;
+    color: var(--text-primary);
+}
+
+.sec + p:has(+ .record) {
+    margin-bottom: 1rem;
+    max-width: 44rem;
+}
+
+.record {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.record .col-1 {
+    width: calc(var(--c1) + var(--gap));
+}
+
+.record .col-3 {
+    width: var(--c3);
+}
+
+.record th,
+.record td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.5rem var(--gap) 0.5rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.record thead th {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    padding-top: 0;
+}
+
+/* Each year or term is one group: a darker rule opens it, hairlines
+   separate its rows. */
+.record tbody tr:first-child > * {
+    border-top: 1px solid var(--rule);
+}
+
+.record tbody tr:last-child td,
+.record tbody th {
+    border-bottom: none;
+}
+
+.record {
+    border-bottom: 1px solid var(--line);
+}
+
+.record thead th {
+    border-bottom: none;
+}
+
+.record tbody th {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.15rem;
+    line-height: 1.35;
+}
+
+.record td:last-child {
+    padding-right: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.record .pending {
+    color: var(--text-secondary);
+}
+
+/* Contact */
+.contact {
+    margin-top: 4rem;
+    border-top: 2px solid var(--rule);
+    padding-top: 0.8rem;
+    display: grid;
+    grid-template-columns: var(--c1) minmax(0, 1fr) var(--c3);
+    column-gap: var(--gap);
+    align-items: start;
+}
+
+.contact .sec {
+    border-top: none;
+    padding: 0 0 0.6rem;
+}
+
+.contact-lead p,
+.contact-other p {
+    color: var(--text-secondary);
+}
+
+.contact form {
+    display: flex;
+    flex-direction: column;
+    padding-top: 0.35rem;
+}
+
+.contact label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+}
+
+.contact input,
+.contact textarea {
+    padding: 0.6rem 0.7rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--text-secondary);
+    border-radius: 2px;
+    background: var(--field);
+    color: var(--text-primary);
+    font: inherit;
+}
+
+.contact textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.contact button[type="submit"] {
+    align-self: flex-start;
+    background: var(--accent);
+    color: var(--on-accent);
+    border: none;
+    padding: 0.65rem 1.3rem;
+    border-radius: 2px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+}
+
+.contact button[type="submit"]:hover {
+    background: var(--accent-hover);
+}
+
+.contact button[type="submit"]:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.contact-other {
+    padding-top: 0.35rem;
+}
+
+.social-icons {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.social-icons a,
+.social-icons button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: none;
+    border: 1px solid var(--text-secondary);
+    border-radius: 2px;
+    color: var(--text-primary);
+    font-size: 1.15rem;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.social-icons a:hover,
+.social-icons button:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+/* Toast */
+.success-message {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    max-width: calc(100% - 32px);
+    background: var(--success);
+    color: #ffffff;
+    padding: 0.75rem 1.25rem;
+    border-radius: 2px;
+    opacity: 0;
+    z-index: 2000;
+}
+
+.success-message.error-message {
+    background: var(--danger);
+}
+
+.success-message.show {
+    opacity: 1;
+}
+
+.success-message.slideOutRight {
+    opacity: 0;
+}
+
+/* Discord popup: an opaque box over the page, no scrim */
+.discord-popup-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1500;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+}
+
+.discord-popup-overlay.show {
+    display: flex;
+}
+
+.discord-popup {
+    background: var(--bg);
+    border: 2px solid var(--rule);
+    border-radius: 2px;
+    padding: 1.25rem 1.5rem 1.4rem;
+    width: 320px;
+    max-width: 100%;
+}
+
+.discord-popup h3 {
+    font-family: var(--display);
+    font-size: 1.3rem;
+    margin-bottom: 0.4rem;
+}
+
+.discord-popup p {
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.discord-popup button {
+    background: var(--accent);
+    color: var(--on-accent);
+    border: none;
+    padding: 0.5rem 0.9rem;
+    border-radius: 2px;
+    cursor: pointer;
+    margin-right: 0.5rem;
+    font: inherit;
+    font-weight: 500;
+}
+
+.discord-popup button:hover {
+    background: var(--accent-hover);
+}
+
+/* Footer */
+.site-footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--pad) 2.5rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.site-footer p:first-child {
+    border-top: 1px solid var(--line);
+    padding-top: 1.25rem;
+    font-size: 1rem;
+}
+
+.site-footer p + p {
+    margin-top: 0.4rem;
+}
+
+.site-footer a[aria-current="page"] {
+    color: var(--text-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Below the three-column width everything reads as one column, and each
+   check becomes a tinted block directly under its claim. */
+@media (max-width: 960px) {
+    :root {
+        --gap: 28px;
+    }
+
+    main {
+        max-width: 46rem;
+    }
+
+    .nav-container,
+    .site-footer {
+        max-width: 46rem;
+    }
+
+    .hero {
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 1.25rem;
+        row-gap: 0;
+        align-items: center;
+    }
+
+    /* Name beside the photo; the subtitle and intro then take the full width. */
+    .hero-text {
+        display: contents;
+    }
+
+    .hero .subtitle,
+    .hero .intro {
+        grid-column: 1 / -1;
+    }
+
+    .hero .subtitle {
+        margin-top: 0.9rem;
+    }
+
+    .hero .intro {
+        font-size: 1.15rem;
+        margin-top: 1.1rem;
+    }
+
+    .portrait {
+        grid-row: 1;
+    }
+
+    .profile-img {
+        width: 104px;
+        height: 104px;
+    }
+
+    .entry,
+    .about,
+    .scores,
+    .contact,
+    .roles li {
+        display: block;
+    }
+
+    .entry-name {
+        padding: 1.5rem 0 0;
+    }
+
+    .entry-body {
+        padding: 0.9rem 0 1.25rem;
+    }
+
+    .entry:has(.fig) {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .fig {
+        order: 1;
+        margin-bottom: 1.25rem;
+    }
+
+    .entry:has(.fig) .entry-check {
+        order: 2;
+    }
+
+    .entry-check {
+        padding: 1rem 1.1rem 1.1rem;
+        margin-bottom: 1.75rem;
+    }
+
+    .repos {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.15rem 1rem;
+        margin-top: 0.4rem;
+    }
+
+    .asides {
+        margin-top: 1.5rem;
+    }
+
+    .roles .what {
+        margin-top: 0.25rem;
+    }
+
+    .scores .block + .block {
+        margin-top: 3rem;
+    }
+
+    .contact form {
+        padding-top: 1.25rem;
+    }
+
+    .contact-other {
+        padding-top: 2rem;
+    }
+}
+
+/* Between phone and desktop widths the page is one column, and the grid's
+   side-column widths would squeeze the course names out of their cells. */
+@media (min-width: 601px) and (max-width: 960px) {
+    .record .col-1 {
+        width: 9rem;
+    }
+
+    .record .col-3 {
+        width: 7rem;
+    }
+}
+
+@media (max-width: 600px) {
+    :root {
+        --c1: 5rem;
+        --c3: 5.25rem;
+        --gap: 14px;
+        --pad: 20px;
+    }
+
+    main {
+        padding-top: 1.75rem;
+        padding-bottom: 3.5rem;
+    }
+
+    h1 {
+        font-size: 2.35rem;
+    }
+
+    .page-head {
+        margin-bottom: 2rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    .profile-img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .hero .intro {
+        font-size: 1.08rem;
+        line-height: 1.55;
+    }
+
+    .block,
+    .contact {
+        margin-top: 3rem;
+    }
+
+    .sec {
+        font-size: 1.45rem;
+        padding-bottom: 1.1rem;
+    }
+
+    .facts > div {
+        display: block;
+        padding: 0.8rem 0;
+    }
+
+    .honors li {
+        display: block;
+    }
+
+    .num {
+        font-size: 2.5rem;
+    }
+
+    .stats {
+        column-gap: 1.25rem;
+    }
+
+    .record td {
+        overflow-wrap: anywhere;
+    }
+
+    .record {
+        font-size: 0.92rem;
+    }
+
+    .record tbody th {
+        font-size: 1rem;
+    }
+}

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jonathan Shin</title>
+    <meta name="description" content="Jonathan Shin, high school student (Class of 2027) building software for students, research, and health care.">
+    <meta property="og:title" content="Jonathan Shin">
+    <meta property="og:description" content="Jonathan Shin, high school student (Class of 2027) building software for students, research, and health care.">
+    <meta property="og:url" content="https://j0nsh1n.github.io/">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="pw.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a class="logo" href="index.html" aria-current="page">Jonathan Shin</a>
+            <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
+                <span class="hamburger"></span>
+            </button>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="https://github.com/j0nsh1n">GitHub</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Hi, I'm Jonathan Shin</h1>
+                <p class="subtitle">High school senior, Class of 2027</p>
+            </div>
+            <div class="portrait">
+                <img src="Face.jpg" alt="Jonathan Shin" class="profile-img" width="200" height="200" decoding="async">
+            </div>
+            <p class="intro">I volunteered 173 hours with nursing staff at Cedars-Sinai Medical Center, in the NICU and the Tower Hematology Oncology unit, and I plan to become an anesthesiologist or nurse. I also measure how AMD GPUs compute and check their results bit for bit, and I want to apply the same kind of checking to medical AI and to anesthesiology research.</p>
+        </section>
+
+        <section class="block">
+            <h2 class="sec">Selected projects</h2>
+            <div class="ledger">
+                <article class="entry">
+                    <div class="entry-name">
+                        <h3>Hardware characterization</h3>
+                        <p class="repos"><span>HIP</span><a href="https://github.com/j0nsh1n/rdna4-study">rdna4-study</a></p>
+                    </div>
+                    <div class="entry-body">
+                        <p>Measurements of the RX 9070 XT (gfx1201): execution core, memory, matrix instructions, FP8, and clocks. A model of its WMMA matrix arithmetic agrees bit for bit with AMD's rocjitsu on all 11 dense and 11 sparse forms (valid indices). Three compiler bug reports are drafted but not yet filed.</p>
+                    </div>
+                    <p class="entry-check"><strong>Verification:</strong> all measurements come from one card with a 1.2x power-limit mod (the chart used its stock clock profile), so replication on an unmodified card is still to do. AMD's rocjitsu described the arithmetic first.</p>
+                    <a class="fig" href="https://github.com/j0nsh1n/rdna4-study/blob/main/figures/03_matrix_rates_and_hazards.png"><img src="assets/figures/card1-rdna4-matrix.png" width="720" height="337" alt="Bar charts of RX 9070 XT matrix throughput, about 211 TFLOPS for FP16 and 420 for FP8 with HIP and Vulkan matching, and cycle costs of matrix, conversion, and memory operations." loading="lazy" decoding="async"></a>
+                </article>
+                <article class="entry">
+                    <div class="entry-name">
+                        <h3>Numerical precision</h3>
+                        <p class="repos"><span>HIP, HLSL</span><a href="https://github.com/j0nsh1n/rdna3-fp8">rdna3-fp8</a><a href="https://github.com/phantoslayer21/wronggpu">wronggpu</a></p>
+                    </div>
+                    <div class="entry-body">
+                        <p>rdna3-fp8: on an RX 7900 XT, two Llama models in FP8 format (3B and 8B) gave NaN in llama.cpp on any prompt over 8 tokens. With the patches they give correct answers. Generation is 7 to 9% faster than Q8_0 for one stream, and prompt processing is 12 to 20% faster. In WrongGPU, another developer's open-source project that runs NVIDIA's DLSS models on Radeon cards, my kernel commits for two of those models (K and M) cut GPU time with byte-identical output.</p>
+                    </div>
+                    <p class="entry-check"><strong>Role and verification:</strong> Claude AI agents wrote the rdna3-fp8 code and ran the measurements under my direction. I checked the results, including that the FP8 conversion matches llama.cpp's own for all 254 non-NaN codes, tested over every 32-bit word. No one else has reviewed it yet.</p>
+                </article>
+                <article class="entry">
+                    <div class="entry-name">
+                        <h3>Telemetry</h3>
+                        <p class="repos"><span>Rust</span><a href="https://github.com/j0nsh1n/gpu-observer">gpu-observer</a></p>
+                    </div>
+                    <div class="entry-body">
+                        <p>gpu-observer: a Rust and Tauri app that shows an AMD Radeon GPU's per-unit load, clocks, power, and VRAM live on Linux. It reads registers every 2 ms into 100 ms frames, and a recorder writes the same data to a CSV file.</p>
+                    </div>
+                    <p class="entry-check"><strong>Verification:</strong> the app's main reader opens the GPU read-only, and a test plants write access and extra driver calls in its source to check that a guard catches each one. An optional helper for cache and PCIe counters runs as root and does write registers. Tested only on an RX 9070 XT.</p>
+                </article>
+                <article class="entry">
+                    <div class="entry-name">
+                        <h3>Health and academic software</h3>
+                        <p class="repos"><span>Python, Rust</span><a href="https://github.com/j0nsh1n/LitSieve">LitSieve</a><a href="https://github.com/j0nsh1n/asd-insight-companion">asd-insight-companion</a><a href="https://github.com/j0nsh1n/FlexWeek">FlexWeek</a></p>
+                    </div>
+                    <div class="entry-body">
+                        <p>LitSieve fetches, screens, and ranks papers from 16 public databases for students starting research. ASD Insight Companion is a research prototype for a webcam study session that keeps raw video in the participant's browser. FlexWeek places homework around school and sports, then explains why something moved.</p>
+                    </div>
+                    <p class="entry-check"><strong>Status:</strong> LitSieve is live at litpilot.org. ASD Insight Companion does not diagnose autism.</p>
+                </article>
+            </div>
+            <p class="after-ledger">
+                <a href="projects.html">All projects</a>
+                <a href="https://github.com/j0nsh1n">See all my projects on GitHub</a>
+            </p>
+        </section>
+
+        <section class="block">
+            <h2 class="sec">About me</h2>
+            <div class="about">
+                <dl class="facts">
+                    <div>
+                        <dt>Academic Interests</dt>
+                        <dd>Biochemistry, Biology, Chemistry, Physics, Computer Science, Engineering, Math</dd>
+                    </div>
+                    <div>
+                        <dt>Goals & Dreams</dt>
+                        <dd>Aspiring to become an Anesthesiologist or Nurse</dd>
+                    </div>
+                    <div>
+                        <dt>Hobbies</dt>
+                        <dd>Coding, Linux, Computer Hardware, Digital Art, Gaming, Reading</dd>
+                    </div>
+                </dl>
+                <ul class="asides">
+                    <li>I built my own PC at age 14.</li>
+                    <li>I speak English and Korean.</li>
+                    <li>The game that I have the most hours logged on is War Thunder.</li>
+                    <li>I love listening to music while coding or studying.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <div class="contact-lead">
+                <h2 class="sec">Get in touch</h2>
+                <p>Have questions? Want to collaborate on a project? Just want to say hi? Drop me a message!</p>
+            </div>
+            <form id="contactForm">
+                <label for="cf-name">Name</label>
+                <input id="cf-name" type="text" name="name" autocomplete="name" required>
+                <label for="cf-email">Email</label>
+                <input id="cf-email" type="email" name="email" autocomplete="email" required>
+                <label for="cf-message">Message</label>
+                <textarea id="cf-message" name="message" required></textarea>
+                <button type="submit" disabled>Send Message</button>
+                <noscript><p>This form needs JavaScript. Please reach me on LinkedIn.</p></noscript>
+            </form>
+            <div class="contact-other">
+                <p>Or reach out via:</p>
+                <div class="social-icons">
+                <a href="https://www.linkedin.com/in/jonathan-shin-0949a0364/" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/j0nsh1n/" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <button onclick="showDiscordPopup('j00he0n')" aria-label="Discord"><i class="fab fa-discord"></i></button>
+            </div>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <p><a href="activities.html">Activities</a> | <a href="transcript.html">Transcript</a> | <a href="awards.html">Awards</a></p>
+        <p>Jonathan Shin | <a href="https://github.com/j0nsh1n">github.com/j0nsh1n</a> | <a href="https://www.linkedin.com/in/jonathan-shin-0949a0364/">LinkedIn</a></p>
+    </footer>
+    <script src="pw.js"></script>
+    <script async src="https://cdn.emailjs.com/dist/email.min.js"></script>
+</body>
+</html>

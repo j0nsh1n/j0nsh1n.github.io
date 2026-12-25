@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jonathan Shin - Projects</title>
+    <meta name="description" content="Software projects by Jonathan Shin, each with what it does, where it stands, and a link to its source.">
+    <meta property="og:title" content="Jonathan Shin - Projects">
+    <meta property="og:description" content="Software projects by Jonathan Shin, each with what it does, where it stands, and a link to its source.">
+    <meta property="og:url" content="https://j0nsh1n.github.io/projects.html">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="pw.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a class="logo" href="index.html">Jonathan Shin</a>
+            <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
+                <span class="hamburger"></span>
+            </button>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="projects.html" aria-current="page">Projects</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="https://github.com/j0nsh1n">GitHub</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <header class="page-head">
+            <h1>Projects</h1>
+            <p class="subtitle">Software I have built, what each project does, and where it stands. Each project links to its source code. I use AI coding tools on these projects. I decide what gets built and check what ships.</p>
+        </header>
+
+        <div class="ledger ledger-top">
+            <article class="entry">
+                <div class="entry-name">
+                    <h2>FlexWeek</h2>
+                    <p class="status">Status: In progress. 2026 Congressional App Challenge entry (CA-34).</p>
+                </div>
+                <div class="entry-body">
+                    <p>A weekly planner for high school students. It places homework around school, sports, and activities, then explains why something moved instead of quietly reshuffling your week.</p>
+                    <p>It is an open-source desktop app I am building with a partner. It has a focus timer, reminders and alarms. The planner and storage are written in Rust, and the window in Python with Qt.</p>
+                </div>
+                <div class="entry-check">
+                    <p class="src"><a href="https://github.com/j0nsh1n/FlexWeek">https://github.com/j0nsh1n/FlexWeek</a></p>
+                    <p class="src"><a href="https://github.com/j0nsh1n/FlexWeek/releases/latest">Download the latest release</a></p>
+                </div>
+            </article>
+            <article class="entry">
+                <div class="entry-name">
+                    <h2>LitSieve</h2>
+                    <p class="status">Status: Live and in progress as my IB CAS project. About 150 hours logged so far.</p>
+                </div>
+                <div class="entry-body">
+                    <p>A multi-user web app that helps students get started on a research paper. You give it your topics, and it collects abstracts from 16 free public academic databases at once, including PubMed, Europe PMC, arXiv, OpenAlex, ClinicalTrials.gov, CrossRef, ERIC, bioRxiv, and medRxiv. The search runs as a background job you can watch, cancel, and retry.</p>
+                    <p>Each abstract becomes a semantic embedding, so papers are ranked by meaning and not only by matching words. That powers hybrid search, near-duplicate detection across sources, topic clustering, and a screening pass that ranks your collection against your research question. What survives can be exported as RIS into Zotero, EndNote, or Mendeley.</p>
+                    <p>Explain this study is an optional feature that gives a plain-language reading of one abstract you already have. Automatic checks flag problems such as dropped numbers or lost hedging. They warn you, but they never claim the explanation is verified.</p>
+                    <p>Built with Python and FastAPI, sentence-transformers, FAISS, scikit-learn, and HDBSCAN. Data lives in per-user SQLite, with JWT sessions, bcrypt-hashed passwords, and CSRF protection.</p>
+                </div>
+                <div class="entry-check">
+                    <p class="src"><a href="https://www.litpilot.org">Try LitSieve at www.litpilot.org</a></p>
+                    <p class="src"><a href="https://github.com/j0nsh1n/LitSieve">https://github.com/j0nsh1n/LitSieve</a></p>
+                    <p><strong>Important:</strong> LitSieve is a starting point, not a finished literature search. It only sees publicly accessible databases, so it is not a replacement for your school library or a librarian, and nothing it returns is medical advice. Always check important papers in the original source.</p>
+                </div>
+            </article>
+            <article class="entry">
+                <div class="entry-name">
+                    <h2>Clinical Evidence Assistant</h2>
+                    <p class="status">Status: Released.</p>
+                </div>
+                <div class="entry-body">
+                    <p>A study aid for reading medical research. Search Europe PMC or PubMed, open an article, and it pulls out the study design, population, sample size, and key finding, writes a plain-language summary, and gives a provisional evidence level from A to D with caution notes, such as "observational design limits causal inference."</p>
+                    <p>The analysis is rule-based and transparent. On a labeled set of 26 synthetic test abstracts it identified the study design correctly for 23. The project has 171 automated tests. Built with Python, FastAPI, and Pydantic.</p>
+                </div>
+                <div class="entry-check">
+                    <p class="src"><a href="https://github.com/j0nsh1n/clinical-evidence-assistant">https://github.com/j0nsh1n/clinical-evidence-assistant</a></p>
+                    <p><strong>Important:</strong> this is not medical advice. Evidence levels are estimated from the abstract only, not from a full critical appraisal. It is a study aid, not a clinical or diagnostic tool.</p>
+                </div>
+            </article>
+            <article class="entry">
+                <div class="entry-name">
+                    <h2>ASD Insight Companion</h2>
+                    <p class="status">Status: Research prototype, built for Hack for Humanity (Summer 2026). The questionnaire is still a development placeholder while I wait on permission to use a licensed instrument.</p>
+                </div>
+                <div class="entry-body">
+                    <p>A research prototype for adults 18 and over that runs an anonymous, consent-gated study session in the browser: a consent screen requiring three separate acknowledgements, a short intake, a questionnaire shown one item at a time, and an optional attention task where the participant watches a short, silent clip.</p>
+                    <p>The privacy design is the whole point of the project. If the participant allows the camera, face tracking runs entirely on their own device using MediaPipe's Face Landmarker, and only aggregate numbers leave the browser, such as how long tracking stayed valid and blink and head-motion averages. No video frames and no images are uploaded, ever. The API schema forbids extra fields outright, so a request carrying frames is rejected rather than quietly accepted, and an automated check fails the build if code for uploading raw media appears.</p>
+                    <p>The camera is optional. A participant can decline it and still complete the whole session, and skipping the clip is never counted against them. The clip comes with a descriptive transcript and keyboard controls, and accessibility preferences chosen at intake (larger text, reduced motion, screen-reader hints) are applied to the rest of the interface.</p>
+                    <p>The backend is FastAPI with Pydantic and SQLite; the frontend is React 19 with TypeScript and Vite, with automated tests on both.</p>
+                </div>
+                <div class="entry-check">
+                    <p class="src"><a href="https://github.com/j0nsh1n/asd-insight-companion">https://github.com/j0nsh1n/asd-insight-companion</a></p>
+                    <p><strong>Important:</strong> this is a research prototype and is explicitly <em>not</em> a diagnostic tool. It does not produce an autism score, an autism risk rating, or anything resembling one. The quality flag it reports describes how well the camera tracked a face, nothing more. Only a qualified clinician can diagnose autism.</p>
+                </div>
+            </article>
+            <article class="entry">
+                <div class="entry-name">
+                    <h2>Daily Scheduler</h2>
+                    <p class="status">Status: Released. Windows and Linux.</p>
+                </div>
+                <div class="entry-body">
+                    <p>A desktop daily planner with an optional AI assistant that runs on your own computer through Ollama, or through a cloud AI provider if you add your own API key. You can drag to create, move, and resize blocks on a timeline, or ask the assistant to shift the rest of your day. The planner works fully offline without the assistant. It has no telemetry, and its Google Calendar view is optional and read-only.</p>
+                    <p>Built with Python and PySide6 (Qt 6). Open source under GPL-3.0.</p>
+                </div>
+                <div class="entry-check">
+                    <p class="src"><a href="https://github.com/j0nsh1n/Local-Schedule-Assistant">https://github.com/j0nsh1n/Local-Schedule-Assistant</a></p>
+                </div>
+            </article>
+            <article class="entry">
+                <div class="entry-name">
+                    <h2>Sales Tracker</h2>
+                    <p class="status">Status: Early release.</p>
+                </div>
+                <div class="entry-body">
+                    <p>A small ledger for selling at a stall or fundraiser: set up a product, log who bought how many, and check people off as they collect their order. A Money page compares the cash you should have with the bills you count yourself. It works as a desktop app or from the command line, and both share one local SQLite file.</p>
+                    <p>It is a sales log with fulfillment tracking, not accounting software or a payment processor.</p>
+                </div>
+                <div class="entry-check">
+                    <p class="src"><a href="https://github.com/j0nsh1n/sales-tracker">https://github.com/j0nsh1n/sales-tracker</a></p>
+                </div>
+            </article>
+            <article class="entry">
+                <div class="entry-name">
+                    <h2>MOVER Suite: Intraoperative Ventilation and Anesthesia Monitor</h2>
+                    <p class="status">Status: Proof of concept in progress.</p>
+                </div>
+                <div class="entry-body">
+                    <p>A research app for the MOVER SIS perioperative dataset. For each surgery it shows ventilator settings, end-tidal CO2 (ETCO2), and anesthetic concentration, with rule-based flags. The goal is to explore how far a tool can surface ventilation and anesthesia-depth patterns for a clinician without replacing their judgment.</p>
+                    <p>Built with Python and pandas, with a PySide6 desktop app and an optional Streamlit web view.</p>
+                </div>
+                <div class="entry-check">
+                    <p class="src"><a href="https://github.com/j0nsh1n/mover-sis-ventilation-dashboard">https://github.com/j0nsh1n/mover-sis-ventilation-dashboard</a></p>
+                    <p><strong>Important:</strong> this is a student research prototype, not a clinical or diagnostic device, and it is not for clinical care.</p>
+                </div>
+            </article>
+            <article class="entry">
+                <div class="entry-name">
+                    <h2>This website</h2>
+                </div>
+                <div class="entry-body">
+                    <p>A static site with no framework and no build step, using plain HTML, CSS, and JavaScript on GitHub Pages. It follows your device's light or dark setting, remembers your choice, and works on phones.</p>
+                </div>
+                <div class="entry-check">
+                    <p class="src"><a href="https://github.com/j0nsh1n/j0nsh1n.github.io">https://github.com/j0nsh1n/j0nsh1n.github.io</a></p>
+                </div>
+            </article>
+        </div>
+
+        <section class="block">
+            <h2 class="sec">GPU research</h2>
+            <div class="ledger">
+                <article class="entry">
+                    <div class="entry-name">
+                        <h3>gpu-observer</h3>
+                        <p class="status">Status: Public on GitHub since December 2026. Tested on the Radeon RX 9070 XT.</p>
+                    </div>
+                    <div class="entry-body">
+                        <p>A live desktop view of what an AMD Radeon GPU is doing on Linux: per-unit busy bars, clocks, temperatures, power, VRAM, per-program use, and CSV recording.</p>
+                        <p>Built with Rust.</p>
+                    </div>
+                    <div class="entry-check">
+                        <p class="src"><a href="https://github.com/j0nsh1n/gpu-observer">https://github.com/j0nsh1n/gpu-observer</a></p>
+                    </div>
+                </article>
+                <article class="entry">
+                    <div class="entry-name">
+                        <h3>RDNA 4 study</h3>
+                    </div>
+                    <div class="entry-body">
+                        <p>Measurements of the AMD Radeon RX 9070 XT (RDNA 4): the execution core, memory, matrix instructions, FP8, clocks, Vulkan, and a study of how a large language model workload runs on it.</p>
+                        <p>Written in HIP.</p>
+                    </div>
+                    <div class="entry-check">
+                        <p class="src"><a href="https://github.com/j0nsh1n/rdna4-study">https://github.com/j0nsh1n/rdna4-study</a></p>
+                    </div>
+                </article>
+                <article class="entry">
+                    <div class="entry-name">
+                        <h3>FP8 on RDNA 3</h3>
+                    </div>
+                    <div class="entry-body">
+                        <p>Running FP8 (E4M3) models on AMD RDNA 3 GPUs: llama.cpp kernels and fixes, a PyTorch extension, and measurements on an RX 7900 XT. Before the changes, any prompt longer than 8 tokens gave NaN. After them, the two Llama models tested (3B and 8B) give correct answers and run 7 to 9% faster than 8-bit Q8_0 for one stream.</p>
+                        <p>GPU kernels in HIP, with a test rig in Rust.</p>
+                    </div>
+                    <div class="entry-check">
+                        <p class="src"><a href="https://github.com/j0nsh1n/rdna3-fp8">https://github.com/j0nsh1n/rdna3-fp8</a></p>
+                        <p>The investigation was mine: I chose the question, set the goals, and decided what to keep. AI agents (Anthropic Claude models) wrote the code, ran the measurements, and drafted the write-up under my direction, and I checked their results and reran the tests.</p>
+                    </div>
+                </article>
+                <article class="entry">
+                    <div class="entry-name">
+                        <h3>WrongGPU (contribution)</h3>
+                        <p class="status">Status: Community project, pre-release. I contribute to it, and another developer owns and leads it.</p>
+                    </div>
+                    <div class="entry-body">
+                        <p>An open-source (MIT) runtime that runs NVIDIA's DLSS upscaling and Ray Reconstruction models on AMD Radeon RX 9000 GPUs, with a launcher that sets up each game with OptiScaler. DirectX 12 on Windows 10 and 11.</p>
+                        <p>My commits include kernel changes for two of the DLSS models (K and M) that cut GPU time with byte-identical output, and fixes that let the launcher run under Wine on Linux and install into Proton games.</p>
+                    </div>
+                    <div class="entry-check">
+                        <p class="src"><a href="https://github.com/phantoslayer21/wronggpu">https://github.com/phantoslayer21/wronggpu</a></p>
+                    </div>
+                </article>
+            </div>
+            <p class="after-ledger">
+                <a href="https://github.com/j0nsh1n">See all my projects on GitHub</a>
+            </p>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <p><a href="activities.html">Activities</a> | <a href="transcript.html">Transcript</a> | <a href="awards.html">Awards</a></p>
+        <p>Jonathan Shin | <a href="https://github.com/j0nsh1n">github.com/j0nsh1n</a> | <a href="https://www.linkedin.com/in/jonathan-shin-0949a0364/">LinkedIn</a></p>
+    </footer>
+    <script src="pw.js"></script>
+</body>
+</html>
