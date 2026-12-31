@@ -126,7 +126,7 @@
             <article class="entry">
                 <div class="entry-name">
                     <h2>MOVER Suite: Intraoperative Ventilation and Anesthesia Monitor</h2>
-                    <p class="status">Status: Proof of concept in progress, version 0.15.0.</p>
+                    <p class="status">Status: Proof of concept in progress.</p>
                 </div>
                 <div class="entry-body">
                     <p>A research app for the MOVER SIS perioperative dataset. For each surgery it shows ventilator settings, end-tidal CO2 (ETCO2), and anesthetic concentration, with rule-based flags. The goal is to explore how far a tool can surface ventilation and anesthesia-depth patterns for a clinician without replacing their judgment.</p>
@@ -151,12 +151,12 @@
         </div>
 
         <section class="block">
-            <h2 class="sec">Image and signal research</h2>
+            <h2 class="sec">Image, signal and AI research</h2>
             <div class="ledger">
                 <article class="entry">
                     <div class="entry-name">
                         <h3>Grainspotter</h3>
-                        <p class="status">Status: Public on GitHub since December 2026, version 0.1.0. MIT license.</p>
+                        <p class="status">Status: Public on GitHub since December 2026. MIT license.</p>
                     </div>
                     <div class="entry-body">
                         <p>A command, a window and a Python library that measure noise and artifacts in one picture: noise level, stray pixels, banding, ringing, repeating patterns and JPEG blocks. Each reading comes with the checks it passed or failed, so I can see when a number may be wrong. With a clean reference picture it also reads added noise and lost detail.</p>
@@ -170,7 +170,7 @@
                 <article class="entry">
                     <div class="entry-name">
                         <h3>gtbench</h3>
-                        <p class="status">Status: Public on GitHub since December 2026, version 0.1. MIT license.</p>
+                        <p class="status">Status: Public on GitHub since December 2026. MIT license.</p>
                     </div>
                     <div class="entry-body">
                         <p>A benchmark that makes test pictures and short clips whose faults are known exactly, from a small recipe file. It draws the scenes, adds damage such as noise, blur or JPEG blocks, and stores the true picture and motion beside them. It then runs an upscaler and measures flicker, shimmer, ghosting, and how long a newly uncovered area stays wrong.</p>
@@ -206,6 +206,19 @@
                     </div>
                     <div class="entry-check">
                         <p><strong>Important:</strong> this is a student measurement audit, not a clinical decision support tool, and it makes no diagnostic or treatment claims.</p>
+                    </div>
+                </article>
+                <article class="entry">
+                    <div class="entry-name">
+                        <h3>concept-link-ai</h3>
+                        <p class="status">Status: Early prototype in progress. Not on GitHub yet.</p>
+                    </div>
+                    <div class="entry-body">
+                        <p>An experiment on whether a small language model reasons better when the links between ideas are explicit. Words in a question activate matching concepts, activation spreads along the links between concepts, and the model answers from the concepts that are active.</p>
+                        <p>The test questions are about an invented world of 2,200 concepts and 9,900 links, so the model cannot rely on facts it already knows. A separate checker confirms every answer. Written in Python, on the open-source OLMo 2 1B model.</p>
+                    </div>
+                    <div class="entry-check">
+                        <p>I approved the main pass marks before any training. The concept version has only had short trial runs, so I can't say yet whether it reasons better than an ordinary model.</p>
                     </div>
                 </article>
             </div>
