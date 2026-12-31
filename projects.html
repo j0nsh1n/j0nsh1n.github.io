@@ -151,6 +151,80 @@
         </div>
 
         <section class="block">
+            <h2 class="sec">Image, signal and AI research</h2>
+            <div class="ledger">
+                <article class="entry">
+                    <div class="entry-name">
+                        <h3>Grainspotter</h3>
+                        <p class="status">Status: Public on GitHub since December 2026. MIT license.</p>
+                    </div>
+                    <div class="entry-body">
+                        <p>A command, a window and a Python library that measure noise and artifacts in one picture: noise level, stray pixels, banding, ringing, repeating patterns and JPEG blocks. Each reading comes with the checks it passed or failed, so I can see when a number may be wrong. With a clean reference picture it also reads added noise and lost detail.</p>
+                        <p>Written in Python. It needs no GPU and no network.</p>
+                    </div>
+                    <div class="entry-check">
+                        <p class="src"><a href="https://github.com/j0nsh1n/grainspotter">https://github.com/j0nsh1n/grainspotter</a></p>
+                        <p>The README lists what it can miss. For example, ringing in photos is often missed, and color is not analyzed.</p>
+                    </div>
+                </article>
+                <article class="entry">
+                    <div class="entry-name">
+                        <h3>gtbench</h3>
+                        <p class="status">Status: Public on GitHub since December 2026. MIT license.</p>
+                    </div>
+                    <div class="entry-body">
+                        <p>A benchmark that makes test pictures and short clips whose faults are known exactly, from a small recipe file. It draws the scenes, adds damage such as noise, blur or JPEG blocks, and stores the true picture and motion beside them. It then runs an upscaler and measures flicker, shimmer, ghosting, and how long a newly uncovered area stays wrong.</p>
+                        <p>Written in Rust. The same recipe gives the same files on the Linux and Windows machines tried so far.</p>
+                    </div>
+                    <div class="entry-check">
+                        <p class="src"><a href="https://github.com/j0nsh1n/gtbench">https://github.com/j0nsh1n/gtbench</a></p>
+                        <p>The scenes are flat layers of simple shapes and letters, so a good score on them does not prove that a game looks good. No finished upscaler has run on a graphics card through it yet.</p>
+                    </div>
+                </article>
+                <article class="entry">
+                    <div class="entry-name">
+                        <h3>JooSR</h3>
+                        <p class="status">Status: Experimental. No trained network is posted yet.</p>
+                    </div>
+                    <div class="entry-body">
+                        <p>A planned family of neural networks that enlarge game frames, pictures and video. The repository holds the license, model card templates, and a description of how the networks are trained and what they learn from: photographs from Poly Haven and clips drawn by our own programs. Three networks are planned, from lightest to heaviest.</p>
+                        <p>Training runs on an AMD Radeon RX 9070 XT and an RX 7900 XT with PyTorch on ROCm. The networks will be scored with gtbench.</p>
+                    </div>
+                    <div class="entry-check">
+                        <p class="src"><a href="https://github.com/j0nsh1n/JooSR">https://github.com/j0nsh1n/JooSR</a></p>
+                        <p>The training code is still being tuned and will be published once it's ready.</p>
+                    </div>
+                </article>
+                <article class="entry">
+                    <div class="entry-name">
+                        <h3>VitalDB arterial waveform artifact audit</h3>
+                        <p class="status">Status: In progress. Not on GitHub yet.</p>
+                    </div>
+                    <div class="entry-body">
+                        <p>A measurement audit of intraoperative arterial blood pressure monitoring, using the public VitalDB surgical dataset. It asks how often waveform artifacts trigger low mean arterial pressure alarms (below 65 mmHg), how a signal-quality gate changes those alarms, and whether the arm cuff, pulse oximeter and ECG agree with the alarms the gate keeps or removes.</p>
+                        <p>Stages 1 and 2 are done, on 18 and then 150 surgeries, under plans written before the cases were drawn. A later stage tests a 5-minute-ahead hypotension predictor on raw and gated inputs, and that stage is still in progress. Written in Python.</p>
+                    </div>
+                    <div class="entry-check">
+                        <p><strong>Important:</strong> this is a student measurement audit, not a clinical decision support tool, and it makes no diagnostic or treatment claims.</p>
+                    </div>
+                </article>
+                <article class="entry">
+                    <div class="entry-name">
+                        <h3>concept-link-ai</h3>
+                        <p class="status">Status: Early prototype in progress. Not on GitHub yet.</p>
+                    </div>
+                    <div class="entry-body">
+                        <p>An experiment on whether a small language model reasons better when the links between ideas are explicit. Words in a question activate matching concepts, activation spreads along the links between concepts, and the model answers from the concepts that are active.</p>
+                        <p>The test questions are about an invented world of 2,200 concepts and 9,900 links, so the model cannot rely on facts it already knows. A separate checker confirms every answer. Written in Python, on the open-source OLMo 2 1B model.</p>
+                    </div>
+                    <div class="entry-check">
+                        <p>I approved the main pass marks before any training. The concept version has only had short trial runs, so I can't say yet whether it reasons better than an ordinary model.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="block">
             <h2 class="sec">GPU research</h2>
             <div class="ledger">
                 <article class="entry">
